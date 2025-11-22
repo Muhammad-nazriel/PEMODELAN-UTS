@@ -5,7 +5,7 @@ from scipy.optimize import curve_fit
 import os
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your-secret-key-here'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key-for-development-only')
 
 # Fungsi model Birth-Death
 def birth_death_model(t, P0, r):
@@ -245,5 +245,6 @@ def api_simulate():
         return jsonify({'error': str(e)}), 400
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port)
 
